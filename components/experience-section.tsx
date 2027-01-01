@@ -8,7 +8,7 @@ type Experience = {
 
 const experiences: Experience[] = [
   {
-    role: "Software Engineer",
+    role: "Research Software Engineer (Graduate Research Assistant)",
     period: "Oct 2025 — Present",
     organization: "USC · Human Technology Interaction Lab",
     points: [
@@ -39,7 +39,7 @@ const experiences: Experience[] = [
 
 function ExperienceItem({ experience }: { experience: Experience }) {
   return (
-    <article data-reveal className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-5 gap-y-[5px] border-t border-border py-[17px]">
+    <article data-reveal className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-5 gap-y-[5px] border-t border-border py-[17px] first:border-t-0 first:pt-0 last:pb-0">
       <h3 className="m-0 text-lg font-medium tracking-[-.04em]">
         {experience.role}
       </h3>
@@ -73,14 +73,14 @@ function ExperienceItem({ experience }: { experience: Experience }) {
 
 export function ExperienceSection() {
   return (
-    <section id="experience" className="px-0 pb-[70px] pt-[29px] max-[540px]:pb-12">
+    <section id="experience" className="px-0 pb-[35px] pt-[29px] max-[540px]:pb-3 max-[540px]:pt-3">
       <div className="portfolio-shell">
         <div className="grid grid-cols-[1fr_auto] items-center gap-[15px] border-t border-foreground py-[11px] font-mono text-[10px] uppercase text-muted-foreground max-[540px]:text-[9px]">
           <span>Experience</span>
           <span className="text-right max-[540px]:max-w-[110px]">Work / research</span>
         </div>
 
-        <div className="mt-[29px]">
+        <div className="mt-[14px] max-[540px]:mt-2">
           {experiences.map((experience) => (
             <ExperienceItem key={experience.role} experience={experience} />
           ))}

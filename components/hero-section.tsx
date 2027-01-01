@@ -23,7 +23,7 @@ const socialLinks = [
 
 export function HeroSection() {
   return (
-    <section id="about" className="px-0 pb-14 pt-[35px] max-[800px]:pt-6">
+    <section id="about" className="px-0 pb-14 pt-[35px] max-[800px]:pt-6 max-[540px]:pb-4">
       <div className="portfolio-shell">
         <div className="flex items-center justify-between gap-4 border-t border-foreground py-[9px] font-mono text-[10px] uppercase tracking-wide text-muted-foreground sm:text-[11px]">
           <span className="text-right">Software engineer · Los Angeles</span>
@@ -83,7 +83,7 @@ export function HeroSection() {
           ))}
         </div>
 
-        <div data-reveal className="mt-[33px] flex items-center gap-2 font-mono text-[10px] uppercase tracking-wide text-muted-foreground">
+        <div data-reveal className="mt-[33px] flex items-center gap-2 font-mono text-[10px] uppercase tracking-wide text-muted-foreground max-[540px]:mt-4">
           <span aria-hidden="true" className="h-2 w-2 rounded-full bg-primary" />
           Open to Spring 2027 internships + full-time opportunities
         </div>

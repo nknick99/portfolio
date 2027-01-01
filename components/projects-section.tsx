@@ -136,7 +136,7 @@ function ProjectCard({ project }: { project: Project }) {
       {featured && (
         <div
           aria-hidden="true"
-          className="apg-graphic pointer-events-none absolute right-7 top-[51px] aspect-square w-[37%] max-w-[230px] opacity-[.92] max-[800px]:w-[190px] max-[540px]:right-5 max-[540px]:top-[47px] max-[540px]:w-[150px]"
+          className="apg-graphic pointer-events-none absolute right-7 top-[51px] aspect-square w-[37%] max-w-[230px] opacity-[.92] max-[800px]:w-[190px] max-[540px]:hidden"
         >
           <div className="apg-orbit apg-orbit-one" />
           <div className="apg-orbit apg-orbit-two" />
@@ -162,10 +162,17 @@ function ProjectCard({ project }: { project: Project }) {
       {project.kind === "deloitte" && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute right-[26px] top-[95px] h-[95px] w-[26%] skew-y-[-23deg] border-y border-primary opacity-75"
+          className="pointer-events-none absolute right-[26px] top-[68px] aspect-[160/132] w-[22%] max-w-[145px] opacity-80 max-[540px]:hidden"
         >
-          <span className="absolute left-0 top-1/2 h-[7px] w-[7px] -translate-y-1/2 rounded-full bg-primary" />
-          <span className="absolute right-0 top-1/2 h-[7px] w-[7px] -translate-y-1/2 rounded-full bg-primary" />
+          <svg viewBox="0 0 160 132" preserveAspectRatio="xMidYMid meet" className="h-full w-full" fill="none">
+            <path d="M80 9 132 29v34c0 31-21 49-52 61C49 112 28 94 28 63V29L80 9Z" stroke="hsl(var(--primary))" strokeWidth="1.5" />
+            <path d="M57 65 73 81 105 49" stroke="hsl(var(--primary))" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M13 44h19M128 44h19M21 92h20M119 92h20" stroke="hsl(var(--primary))" strokeWidth="1" opacity=".7" />
+            <circle cx="12" cy="44" r="3" fill="hsl(var(--primary))" />
+            <circle cx="148" cy="44" r="3" fill="hsl(var(--primary))" />
+            <circle cx="20" cy="92" r="3" fill="hsl(var(--primary))" />
+            <circle cx="140" cy="92" r="3" fill="hsl(var(--primary))" />
+          </svg>
         </div>
       )}
 
@@ -178,7 +185,7 @@ function ProjectCard({ project }: { project: Project }) {
         </span>
       )}
 
-      <div className={`relative z-10 max-w-[490px] ${featured ? "max-[540px]:max-w-full max-[540px]:pt-[82px]" : "max-[540px]:max-w-[85%]"}`}>
+      <div className={`relative z-10 max-w-[490px] ${featured ? "max-[540px]:max-w-full" : "max-[540px]:max-w-[85%]"}`}>
         <h3 className="text-[clamp(27px,4vw,49px)] font-medium leading-[.98] tracking-[-.065em]">
           {project.title.map((line) => (
             <span className="block" key={line}>{line}</span>
@@ -228,14 +235,9 @@ function ProjectCard({ project }: { project: Project }) {
 
 export function ProjectsSection() {
   return (
-    <section id="projects" className="px-0 pb-[70px] pt-[29px] max-[540px]:pb-12">
+    <section id="projects" className="px-0 pb-[70px] pt-[29px] max-[540px]:pb-4 max-[540px]:pt-3">
       <div className="portfolio-shell">
-        <div className="grid grid-cols-[1fr_auto] items-center gap-[15px] border-t border-foreground py-[11px] font-mono text-[10px] uppercase text-muted-foreground max-[540px]:text-[9px]">
-          <span>Selected work</span>
-          <span className="text-right max-[540px]:max-w-[110px]">Problem · approach · result</span>
-        </div>
-
-        <div data-reveal className="mb-[27px] mt-6 grid items-end gap-[14px] min-[801px]:grid-cols-[1.25fr_.75fr] min-[801px]:gap-10">
+        <div data-reveal className="mb-[27px] mt-0 grid items-end gap-[14px] max-[540px]:mb-3 min-[801px]:grid-cols-[1.25fr_.75fr] min-[801px]:gap-10">
           <h2 className="text-[clamp(38px,6.3vw,78px)] font-medium leading-[.9] tracking-[-.075em]">
             Systems behind
             <br />

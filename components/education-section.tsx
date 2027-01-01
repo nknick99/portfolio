@@ -21,14 +21,14 @@ const recognitions = [
 
 export function EducationSection() {
   return (
-    <section id="education" className="px-0 pb-[70px] pt-[29px] max-[540px]:pb-12">
+    <section id="education" className="px-0 pb-[35px] pt-[29px] max-[540px]:pb-3 max-[540px]:pt-3">
       <div className="portfolio-shell">
         <div className="grid grid-cols-[1fr_auto] items-center gap-[15px] border-t border-foreground py-[11px] font-mono text-[10px] uppercase text-muted-foreground max-[540px]:text-[9px]">
           <span>Background</span>
           <span className="text-right max-[540px]:max-w-[110px]">Education / recognition</span>
         </div>
 
-        <div className="mt-[23px] grid grid-cols-1 gap-7 min-[801px]:grid-cols-2 min-[801px]:gap-[45px]">
+        <div className="mt-[23px] grid grid-cols-1 gap-7 max-[540px]:mt-3 max-[540px]:gap-5 min-[801px]:grid-cols-2 min-[801px]:gap-[45px]">
           <article data-reveal>
             <div className="flex items-center gap-[14px]">
               <Image
