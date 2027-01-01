@@ -18,7 +18,7 @@ const experiences: Experience[] = [
   },
   {
     role: "Graduate Researcher",
-    period: "Aug 2025 — Present",
+    period: "Aug 2025 — Mar 2026",
     organization: "USC · Information Sciences Institute",
     points: [
       "Built a BIND9 recursive resolver testbed with negative caching and local root mirroring.",
