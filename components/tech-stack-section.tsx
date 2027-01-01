@@ -12,8 +12,8 @@ const capabilities = [
     lines: ["Prisma Cloud", "Checkov", "Policy automation", "CI/CD controls"],
   },
   {
-    label: "Data & databases",
-    lines: ["PostgreSQL", "MySQL", "MongoDB", "SQL"],
+    label: "Databases",
+    lines: ["PostgreSQL", "MySQL", "MongoDB"],
   },
 ]
 

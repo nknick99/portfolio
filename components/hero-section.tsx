@@ -26,7 +26,6 @@ export function HeroSection() {
     <section id="about" className="px-0 pb-14 pt-[35px] max-[800px]:pt-6">
       <div className="portfolio-shell">
         <div className="flex items-center justify-between gap-4 border-t border-foreground py-[9px] font-mono text-[10px] uppercase tracking-wide text-muted-foreground sm:text-[11px]">
-          <span>Portfolio / 2027</span>
           <span className="text-right">Software engineer · Los Angeles</span>
         </div>
 
