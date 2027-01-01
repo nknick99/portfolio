@@ -1,30 +1,34 @@
-# Cloud-Native Portfolio & Homelab Orchestration
+# Nikhil Kudache — Portfolio
 
-A high-performance, containerized portfolio website built with Next.js and cross-compiled for an ARM64-based homelab environment. This project serves as a live demonstration of distributed systems, secure networking, and cloud-native architecture.
+Next.js portfolio for selected software engineering, security, research, and homelab projects. The production Docker image uses Next.js standalone output and serves the site on port `3000`.
 
-## 🚀 Live Environment
-- **Domain:** [nikhilkudache.dev](https://nikhilkudache.dev)
-- **Infrastructure:** Self-hosted on a Raspberry Pi 5 (8GB)
-- **Networking:** Zero-Trust Tunnel via Cloudflare
-- **Storage:** S3-compatible object storage via MinIO
+## Local development
 
-## 🛠 Tech Stack
-- **Frontend:** Next.js (App Router), Tailwind CSS, TypeScript
-- **Runtime:** Docker (Multi-stage build, Node 20-Alpine)
-- **Orchestration:** Portainer CE
-- **Storage:** MinIO (Object Storage for media and static assets)
-- **CI/CD:** Manual Docker Buildx (Cross-compilation for linux/arm64)
+```sh
+npm ci --legacy-peer-deps
+npm run dev
+```
 
-## 🏗 Architecture Highlights
-This isn't just a static site. The architecture reflects enterprise-grade principles:
-- **ARM64 Optimization:** The image is cross-compiled on x86 hardware specifically for the Raspberry Pi 5’s ARM architecture using `docker buildx`.
-- **Zero-Trust Security:** No ports are opened on the local network. A Cloudflare Tunnel creates a secure outbound-only connection to the edge.
+## Docker
 
+Build and run locally:
 
-## 📂 Project Structure
-```text
-├── app/               # Next.js App Router logic
-├── components/        # Bento Grid and UI components
-├── public/            # Static assets
-├── Dockerfile         # Multi-stage ARM64 build configuration
-└── docker-compose.yml # Portainer stack definition
+```sh
+docker build -t nikhil-portfolio:latest .
+docker run --rm -p 3000:3000 nikhil-portfolio:latest
+```
+
+The Raspberry Pi 5 runs Linux ARM64. An Apple Silicon Mac can build that platform natively; when building from an x86 machine, specify the target with Buildx:
+
+```sh
+docker buildx build --platform linux/arm64 -t ghcr.io/OWNER/portfolio:latest --push .
+```
+
+In Portainer, deploy the pushed image and publish container port `3000` on the host port you want to use. Configure the Cloudflare Tunnel to route the public hostname to that host and port.
+
+## Stack
+
+- Next.js App Router and TypeScript
+- Tailwind CSS
+- Multi-stage Node 20 Alpine Docker image
+- Raspberry Pi 5 / ARM64 deployment

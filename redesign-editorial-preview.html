@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f0e9">
+  <title>Nikhil Kudache — Editorial Portfolio Concept</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f2f0e9;
+      --paper: #faf9f5;
+      --ink: #171a17;
+      --muted: #6c7069;
+      --rule: #c9cbc3;
+      --accent: #b84c2c;
+      --accent-soft: #e9ded2;
+      --dark-panel: #202521;
+      --dark-panel-ink: #f4f2ed;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --sans: Inter, Arial, Helvetica, sans-serif;
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #141714;
+      --paper: #1a1e1a;
+      --ink: #f1f0e9;
+      --muted: #a2a69e;
+      --rule: #3d433d;
+      --accent: #ff9b73;
+      --accent-soft: #352920;
+      --dark-panel: #242a25;
+      --dark-panel-ink: #f4f2ed;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--sans); transition: background .2s, color .2s; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .shell { width: min(1280px, calc(100% - 64px)); margin: 0 auto; }
+    .masthead { position: sticky; top: 0; z-index: 8; background: var(--page); border-bottom: 1px solid var(--rule); }
+    .mast-row { min-height: 63px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; }
+    .mark { width: fit-content; font: 700 15px var(--mono); letter-spacing: -.12em; }
+    .mast-center { color: var(--muted); font: 10px var(--mono); letter-spacing: .07em; text-transform: uppercase; }
+    .mast-actions { justify-self: end; display: flex; align-items: center; gap: 15px; }
+    .nav-cta { font: 600 11px var(--mono); text-transform: uppercase; }
+    .theme-button { width: 31px; height: 31px; border: 1px solid var(--rule); background: transparent; color: var(--ink); cursor: pointer; }
+    .theme-button:hover { border-color: var(--accent); color: var(--accent); }
+    .hero { padding: 35px 0 56px; }
+    .indexline { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 9px 0; border-top: 1px solid var(--ink); color: var(--muted); font: 10px var(--mono); text-transform: uppercase; }
+    .hero-title { margin: 37px 0 28px; max-width: 1180px; font-size: clamp(64px, 12.3vw, 165px); font-weight: 550; letter-spacing: -.105em; line-height: .78; }
+    .hero-title .line-two { display: block; padding-left: 12.3vw; }
+    .hero-title em { color: var(--accent); font-style: normal; }
+    .hero-bottom { display: grid; grid-template-columns: 1fr 1.25fr .7fr; align-items: end; gap: 30px; margin-top: 40px; }
+    .hero-note { max-width: 215px; color: var(--muted); font: 11px/1.6 var(--mono); text-transform: uppercase; }
+    .hero-copy { max-width: 520px; margin: 0; font-size: clamp(16px, 1.65vw, 21px); line-height: 1.48; letter-spacing: -.025em; }
+    .hero-actions { display: flex; align-items: center; justify-content: end; flex-wrap: wrap; gap: 15px; }
+    .hero-action { color: var(--accent); font: 600 10px var(--mono); text-transform: uppercase; white-space: nowrap; }
+    .hero-action:hover, .social-link:hover { color: var(--ink); }
+    .social-links { display: flex; flex-wrap: wrap; align-items: center; gap: 19px; margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--rule); }
+    .social-link { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font: 10px var(--mono); transition: color .2s; }
+    .social-link svg { width: 15px; height: 15px; }
+    .availability { margin-top: 33px; display: flex; align-items: center; gap: 8px; color: var(--muted); font: 10px var(--mono); text-transform: uppercase; }
+    .availability b { width: 7px; height: 7px; border-radius: 50%; background: #557b5b; }
+    .section { padding: 29px 0 70px; }
+    .section-label { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 15px; padding: 11px 0; border-top: 1px solid var(--ink); color: var(--muted); font: 10px var(--mono); text-transform: uppercase; }
+    .section-label .side-note { text-align: right; }
+    .section-intro { display: grid; grid-template-columns: 1.25fr .75fr; align-items: end; gap: 40px; margin: 24px 0 27px; }
+    h2 { margin: 0; font-size: clamp(38px, 6.3vw, 78px); font-weight: 500; letter-spacing: -.075em; line-height: .9; }
+    .section-intro p { max-width: 340px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+    .work-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 12px; }
+    .work-card { position: relative; overflow: hidden; min-height: 330px; display: flex; flex-direction: column; justify-content: space-between; padding: 22px; background: var(--paper); border: 1px solid var(--rule); transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+    .work-card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 12px 28px rgba(0,0,0,.08); }
+    .work-card.feature { grid-column: span 7; min-height: 430px; background: var(--dark-panel); color: var(--dark-panel-ink); border-color: var(--dark-panel); }
+    .work-card.medtech { grid-column: span 5; }
+    .work-card.deloitte, .work-card.homelab { grid-column: span 6; min-height: 300px; }
+    .card-meta { position: relative; z-index: 1; display: flex; align-items: start; justify-content: space-between; gap: 15px; font: 10px var(--mono); text-transform: uppercase; }
+    .card-meta span:first-child { color: var(--accent); }
+    .card-link { text-decoration: underline; text-underline-offset: 3px; }
+    .card-links { display: flex; flex-wrap: wrap; justify-content: end; gap: 12px; }
+    .card-content { position: relative; z-index: 1; max-width: 490px; }
+    .card-content h3 { margin: 0; font-size: clamp(27px, 4vw, 49px); font-weight: 500; letter-spacing: -.065em; line-height: .98; }
+    .card-content p { max-width: 460px; margin: 12px 0 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .feature .card-content p { color: #c0c4bb; }
+    html[data-theme="dark"] .feature .card-content p { color: #c5cbc2; }
+    .card-foot { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: end; gap: 15px; padding-top: 15px; border-top: 1px solid var(--rule); }
+    .feature .card-foot { border-color: #555d55; }
+    .case-study { position: relative; z-index: 1; margin-top: 15px; padding-top: 12px; border-top: 1px solid #555d55; }
+    .case-study summary { width: fit-content; color: var(--accent); cursor: pointer; font: 10px var(--mono); list-style: none; text-transform: uppercase; }
+    .case-study summary::-webkit-details-marker { display: none; }
+    .case-study summary::after { display: inline-block; margin-left: 7px; content: "+"; font-size: 14px; transition: transform .2s; }
+    .case-study[open] summary::after { transform: rotate(45deg); }
+    .case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; margin-top: 13px; }
+    .case-block b { display: block; margin-bottom: 4px; color: #e6a58b; font: 9px var(--mono); text-transform: uppercase; }
+    .case-block p { margin: 0; color: #c0c4bb; font-size: 11px; line-height: 1.5; }
+    .result { max-width: 260px; font-size: 12px; font-weight: 600; }
+    .tags { display: flex; flex-wrap: wrap; justify-content: end; gap: 5px; }
+    .tags span { padding: 5px 7px; border: 1px solid var(--rule); color: var(--muted); font: 9px var(--mono); }
+    .feature .tags span { border-color: #5a6259; color: #d1d4ce; }
+    .system-graphic { position: absolute; top: 51px; right: 28px; width: min(37%, 230px); aspect-ratio: 1; opacity: .92; }
+    .orbit { position: absolute; inset: 10%; border: 1px solid #737a70; border-radius: 50%; transform: rotate(-28deg) scaleY(.46); }
+    .orbit.two { inset: 18% 2%; transform: rotate(34deg) scaleY(.53); border-color: #636b61; }
+    .orbit.three { inset: 0 25%; transform: rotate(90deg) scaleY(.7); border-color: #535b52; }
+    .core { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 62px; height: 62px; border-radius: 50%; background: var(--accent); color: #24130d; font: 700 11px var(--mono); transform: translate(-50%,-50%); }
+    @keyframes orbit-a { to { transform: rotate(332deg) scaleY(.46); } }
+    @keyframes orbit-b { to { transform: rotate(394deg) scaleY(.53); } }
+    @keyframes orbit-c { to { transform: rotate(450deg) scaleY(.7); } }
+    @keyframes breathe { 50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 16%, transparent); } }
+    .orbit { animation: orbit-a 38s linear infinite; }
+    .orbit.two { animation: orbit-b 52s linear infinite reverse; }
+    .orbit.three { animation: orbit-c 46s linear infinite; }
+    .core { animation: breathe 3.8s ease-in-out infinite; }
+    .node { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: var(--dark-panel-ink); }
+    .node.n1 { top: 16%; left: 25%; }.node.n2 { top: 27%; right: 9%; background: var(--accent); }.node.n3 { right: 18%; bottom: 17%; }.node.n4 { left: 8%; bottom: 33%; background: var(--accent); }
+    .visual-mark { position: absolute; top: 46px; right: 23px; color: var(--accent); font: 500 clamp(58px, 9vw, 116px)/.8 var(--sans); letter-spacing: -.11em; opacity: .83; }
+    .feature .visual-mark { display: none; }
+    .work-card.deloitte { background: #e7e4db; }
+    html[data-theme="dark"] .work-card.deloitte { background: #272923; }
+    .work-card.homelab { background: var(--accent-soft); }
+    .mini-line { position: absolute; right: 26px; top: 95px; width: 26%; height: 95px; border-top: 1px solid var(--accent); border-bottom: 1px solid var(--accent); transform: skewY(-23deg); opacity: .75; }
+    .mini-line::before, .mini-line::after { position: absolute; top: 50%; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); content: ""; transform: translateY(-50%); }
+    .mini-line::before { left: 0; }.mini-line::after { right: 0; }
+    .experience-layout { display: grid; grid-template-columns: .7fr 1.3fr; gap: 70px; margin-top: 29px; }
+    .big-aside { position: sticky; top: 90px; align-self: start; max-width: 265px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .big-aside strong { display: block; margin-bottom: 14px; color: var(--ink); font-size: 28px; font-weight: 500; letter-spacing: -.06em; line-height: 1.03; }
+    .job { display: grid; grid-template-columns: 1fr auto; gap: 5px 20px; padding: 17px 0; border-top: 1px solid var(--rule); }
+    .job h3 { margin: 0; font-size: 18px; font-weight: 550; letter-spacing: -.04em; }
+    .job time { color: var(--muted); font: 10px var(--mono); }
+    .org-row { grid-column: 1 / -1; display: flex; align-items: center; justify-content: flex-start; gap: 9px; }
+    .job .company { margin: 0; color: var(--muted); font: 11px var(--mono); }
+    .brand-mark { display: inline-flex; flex: 0 0 auto; align-items: baseline; }
+    .brand-mark.deloitte { color: var(--ink); font: 700 12px Arial, sans-serif; letter-spacing: -.04em; }
+    .brand-mark.deloitte::after { color: #86bc25; content: "."; font-size: 20px; line-height: .5; }
+    .job-points { grid-column: 1 / -1; display: grid; gap: 5px; margin: 5px 0 0; padding: 0 0 0 15px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .job-points li::marker { color: var(--accent); }
+    .skills-row { display: grid; grid-template-columns: repeat(4,1fr); margin-top: 27px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
+    .skill { min-height: 145px; padding: 15px 15px 17px 0; }
+    .skill + .skill { padding-left: 15px; border-left: 1px solid var(--rule); }
+    .skill b { display: block; margin: 0 0 13px; color: var(--accent); font: 10px var(--mono); text-transform: uppercase; }
+    .skill p { margin: 0; font-size: 13px; line-height: 1.65; }
+    .end-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 45px; margin-top: 23px; }
+    .education-head { display: flex; align-items: center; justify-content: flex-start; gap: 14px; }
+    .education-logo { width: 34px; height: 51px; display: block; flex: 0 0 34px; object-fit: contain; }
+    .education h3 { margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -.04em; }
+    .education p { margin: 7px 0 0; color: var(--muted); font-size: 12px; }
+    .course-line { margin-top: 15px !important; padding-top: 13px; border-top: 1px solid var(--rule); font-size: 11px !important; line-height: 1.6; }
+    .award { display: grid; grid-template-columns: 1fr auto; gap: 5px 18px; padding: 12px 0; border-top: 1px solid var(--rule); }
+    .award:first-child { margin-top: 0; }
+    .award strong { font-size: 13px; font-weight: 600; }
+    .award time { color: var(--muted); font: 10px var(--mono); }
+    .award span { grid-column: 1/-1; color: var(--muted); font-size: 11px; }
+    .award .repo-link { grid-column: 1/-1; width: fit-content; color: var(--accent); font: 10px var(--mono); text-decoration: underline; text-underline-offset: 3px; }
+    .contact { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 25px; margin: 50px 0 0; padding: 28px 0 34px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+    .contact h2 { max-width: 800px; font-size: clamp(41px, 7vw, 88px); }
+    .contact p { margin: 13px 0 0; color: var(--muted); font-size: 13px; }
+    .contact-link { display: inline-flex; align-items: center; gap: 12px; padding-bottom: 7px; border-bottom: 1px solid var(--accent); color: var(--accent); font: 600 12px var(--mono); text-transform: uppercase; white-space: nowrap; }
+    footer { display: flex; justify-content: space-between; gap: 15px; padding: 17px 0 23px; color: var(--muted); font: 9px var(--mono); text-transform: uppercase; }
+    html.motion-ready .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1); }
+    html.motion-ready .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    html.motion-ready .work-card.reveal.is-visible:hover { transform: translateY(-4px); }
+    html.motion-ready .work-card:nth-child(2) { transition-delay: .08s; }
+    html.motion-ready .work-card:nth-child(3) { transition-delay: .14s; }
+    html.motion-ready .work-card:nth-child(4) { transition-delay: .2s; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+    @media (max-width: 800px) {
+      .shell { width: calc(100% - 36px); }
+      .mast-row { grid-template-columns: 1fr auto; min-height: 55px; }
+      .mast-center { display: none; }
+      .hero { padding-top: 24px; }
+      .hero-title { font-size: clamp(58px, 15vw, 115px); margin-top: 29px; }
+      .hero-title .line-two { padding-left: 7vw; }
+      .hero-bottom { grid-template-columns: 1fr 1.4fr; gap: 20px; }
+      .hero-actions { grid-column: 1 / -1; justify-content: start; }
+      .section-intro { grid-template-columns: 1fr; gap: 14px; }
+      .work-card.feature { grid-column: span 12; min-height: 390px; }
+      .work-card.medtech, .work-card.deloitte, .work-card.homelab { grid-column: span 6; }
+      .system-graphic { width: 190px; }
+      .experience-layout { grid-template-columns: 1fr; gap: 18px; }
+      .big-aside { position: static; max-width: none; }
+      .skills-row { grid-template-columns: repeat(2,1fr); }
+      .skill:nth-child(3) { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); }
+      .skill:nth-child(4) { border-top: 1px solid var(--rule); }
+    }
+    @media (max-width: 540px) {
+      .shell { width: calc(100% - 28px); }
+      .nav-cta { font-size: 10px; }
+      .hero-title { font-size: clamp(50px, 17vw, 82px); line-height: .83; letter-spacing: -.095em; }
+      .hero-title .line-two { padding-left: 0; }
+      .hero-bottom { grid-template-columns: 1fr; gap: 12px; margin-top: 30px; }
+      .hero-note { max-width: none; }
+      .hero-copy { font-size: 17px; }
+      .hero-actions { grid-column: auto; }
+      .section { padding-bottom: 48px; }
+      .section-label { grid-template-columns: 1fr auto; font-size: 9px; }
+      .section-label .side-note { max-width: 110px; }
+      .work-card.feature { min-height: 390px; }
+      .work-card.medtech, .work-card.deloitte, .work-card.homelab { grid-column: span 12; min-height: 275px; }
+      .system-graphic { top: 47px; right: 20px; width: 150px; }
+      .card-content { max-width: 85%; }
+      .feature .card-content { max-width: 100%; padding-top: 82px; }
+      .card-foot { align-items: start; flex-direction: column; }
+      .case-grid { grid-template-columns: 1fr; }
+      .tags { justify-content: start; }
+      .skills-row { grid-template-columns: 1fr 1fr; }
+      .skill { min-height: 128px; }
+      .skill:nth-child(odd) { padding-left: 0; border-left: 0; }
+      .skill:nth-child(even) { padding-left: 12px; border-left: 1px solid var(--rule); }
+      .end-grid { grid-template-columns: 1fr; gap: 28px; }
+      .contact { grid-template-columns: 1fr; gap: 18px; }
+      .contact h2 { font-size: 50px; }
+      footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <nav class="mast-row shell" aria-label="Main navigation">
+      <a class="mark" href="#top">NK.</a>
+      <span class="mast-center">Software engineer · Los Angeles</span>
+      <div class="mast-actions">
+        <a class="nav-cta" href="mailto:kudache@usc.edu">Let’s talk ↗</a>
+        <button class="theme-button" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">◐</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="shell" id="top">
+    <section class="hero" id="about">
+      <div class="indexline"><span>Portfolio / 2027</span><span>Software engineer · Los Angeles</span></div>
+      <h1 class="hero-title reveal">What happens<br><span class="line-two">after you <em>click?</em></span></h1>
+      <div class="hero-bottom reveal">
+        <div class="hero-note">Backend systems<br>Cloud infrastructure<br>Security engineering</div>
+        <p class="hero-copy">Hey, I’m Nikhil, a software engineer who builds and secures the systems behind that click. My work ranges from cloud-security automation at Deloitte to research software at USC.</p>
+        <div class="hero-actions">
+          <a class="hero-action" href="#work">Selected work ↓</a>
+          <a class="hero-action" href="https://drive.google.com/file/d/10e3V7zqg84QjlAvLR4dxUmVzp5Ol3fhe/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Résumé ↗</a>
+        </div>
+      </div>
+      <div class="social-links" aria-label="Social and email links">
+        <a class="social-link" href="https://www.linkedin.com/in/nikhilkudache/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.89H4.98V9.4h2.95v9.49ZM6.46 8.1a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42Zm12.43 10.79h-2.94v-4.62c0-1.1-.02-2.51-1.53-2.51-1.53 0-1.77 1.2-1.77 2.43v4.7H9.7V9.4h2.83v1.3h.04c.39-.75 1.36-1.54 2.8-1.54 3 0 3.56 1.97 3.56 4.53v5.2Z"/></svg>
+          LinkedIn
+        </a>
+        <a class="social-link" href="https://github.com/nknick99" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.75-1.31-3.75-1.31-.51-1.29-1.24-1.63-1.24-1.63-1.02-.7.08-.69.08-.69 1.12.08 1.71 1.15 1.71 1.15 1 .1.75 2.74 4.34 1.94.1-.74.39-1.24.7-1.53-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.56 0c2.12-1.44 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.24-5.1 5.52.4.34.76 1.02.76 2.06v3.05c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
+          GitHub
+        </a>
+        <a class="social-link" href="mailto:kudache@usc.edu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+          Email
+        </a>
+      </div>
+      <div class="availability reveal"><b></b> Open to Spring 2027 internships + full-time opportunities</div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="section-label"><span>Selected work</span><span class="side-note">Problem · approach · result</span></div>
+      <div class="section-intro"><h2>Systems behind<br>the interface.</h2><p>Security, research, and infrastructure projects. Each one starts with a problem, then follows through to a measurable result.</p></div>
+      <div class="work-grid">
+        <article class="work-card feature reveal">
+          <div class="card-meta"><span>AI Security / Personal Project</span><div class="card-links"><a class="card-link" href="https://github.com/nknick99/Agent-Policy-Gateway" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a class="card-link" href="https://drive.google.com/file/d/1y_pg0AIGKzDpG3QSc3dH3prSwsFmvLyA/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Research paper ↗</a></div></div>
+          <div class="system-graphic" aria-hidden="true"><div class="orbit"></div><div class="orbit two"></div><div class="orbit three"></div><div class="node n1"></div><div class="node n2"></div><div class="node n3"></div><div class="node n4"></div><div class="core">POLICY</div></div>
+          <div class="card-content"><h3>Agent Policy<br>Gateway</h3><p><strong>Problem:</strong> Agent authority can outlive a gateway check through broad grants, separate credentials, or data already read.<br><strong>Built:</strong> I designed and built APG, a Python/FastAPI gateway with task-scoped permissions, authenticated policy updates, credential brokering, and audit logs.</p></div>
+          <details class="case-study">
+            <summary>Read case study</summary>
+            <div class="case-grid">
+              <div class="case-block"><b>Design</b><p>Exact task permissions cover method, resource, and recipient. APG requires authenticated approval for expansions, mediates service credentials, and audits decisions.</p></div>
+              <div class="case-block"><b>Evaluation</b><p>56 scripted traces and 90 Qwen3-8B episodes. Both task policies blocked all five recipient-redirection sends; broad authority delivered all five.</p></div>
+              <div class="case-block"><b>Tradeoff</b><p>Early read revocation reduced injected-task completion from 10/15 to 6/15 because the model tried to reread private input.</p></div>
+              <div class="case-block"><b>Limits</b><p>A separate broad credential and previously read data remained risks. The study used local services, bounded tasks, and one model.</p></div>
+            </div>
+          </details>
+          <div class="card-foot"><span class="result">Qwen3-8B study · Task policies blocked 5/5 redirects; early revocation cut injected-task completion from 10/15 to 6/15.</span><div class="tags"><span>Python</span><span>FastAPI</span><span>AI Security</span></div></div>
+        </article>
+        <article class="work-card medtech reveal">
+          <div class="card-meta"><span>Research / USC</span></div><div class="visual-mark" aria-hidden="true">J&amp;J</div>
+          <div class="card-content"><h3>MedTech<br>Research Portal</h3><p><strong>Problem:</strong> Surgeons needed a secure way to work with clinical images for wound-classification research.<br><strong>Built:</strong> Next.js API routes and Azure Blob Storage with time-limited SAS access; added GitHub Actions CI/CD for repeatable deployments.</p></div>
+          <div class="card-foot"><span class="result">Impact · Secure clinical-image access for the research workflow</span><div class="tags"><span>Next.js</span><span>Azure Blob</span><span>CI/CD</span></div></div>
+        </article>
+        <article class="work-card deloitte reveal">
+          <div class="card-meta"><span>Cloud Security / Deloitte</span></div><div class="mini-line" aria-hidden="true"></div>
+          <div class="card-content"><h3>Security<br>Automation</h3><p><strong>Problem:</strong> Manual cloud-security triage and remediation consumed 20+ hours each week, while risky infrastructure changes needed earlier checks.<br><strong>Built:</strong> Python automation connecting Jira and Prisma Cloud, plus Checkov and Prisma policy checks in CI/CD.</p></div>
+          <div class="card-foot"><span class="result">Impact · 300+ tickets processed · 20 hrs/week saved · 90+ high-severity policies blocked before production</span><div class="tags"><span>Python</span><span>Jira</span><span>Prisma</span><span>Checkov</span></div></div>
+        </article>
+        <article class="work-card homelab reveal">
+          <div class="card-meta"><span>Infrastructure / Homelab</span></div><div class="visual-mark" aria-hidden="true">π</div>
+          <div class="card-content"><h3>Private cloud<br>+ remote access</h3><p><strong>Problem:</strong> I needed home internet egress and private lab access without recurring VPN fees or inbound router ports.<br><strong>Built:</strong> After comparing options, I set up Tailscale with the Pi as an exit node and Cloudflare Tunnels for selected services.</p></div>
+          <div class="card-foot"><span class="result">Impact · Encrypted access without inbound VPN ports</span><div class="tags"><span>Docker</span><span>MinIO</span><span>Tailscale</span><span>Cloudflare</span></div></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="section-label"><span>Experience</span><span class="side-note">Work / research</span></div>
+      <div class="experience-layout reveal">
+        <aside class="big-aside"><strong>Learn fast.<br>Build carefully.<br>Measure the result.</strong>From cloud security operations to research platforms and agent policy enforcement.</aside>
+        <div>
+          <article class="job"><h3>Software Engineer</h3><time>Oct 2025 — Present</time><div class="org-row"><p class="company">USC · Human Technology Interaction Lab</p></div><ul class="job-points"><li>Built Next.js API routes and Azure Blob Storage access with SAS tokens for clinical research images.</li><li>Configured GitHub Actions CI/CD for repeatable deployment of the research platform.</li></ul></article>
+          <article class="job"><h3>Graduate Researcher</h3><time>Aug 2025 — Present</time><div class="org-row"><p class="company">USC · Information Sciences Institute</p></div><ul class="job-points"><li>Built a BIND9 recursive resolver testbed with negative caching and local root mirroring.</li><li>Designed experiments to measure the effect on unnecessary root-server traffic.</li></ul></article>
+          <article class="job"><h3>Security Engineer · Cloud Infrastructure</h3><time>Jan 2023 — Jul 2025</time><div class="org-row"><span class="brand-mark deloitte" role="img" aria-label="Deloitte wordmark">Deloitte</span><p class="company">USI</p></div><ul class="job-points"><li>Built Python automation across Jira and Prisma Cloud; processed 300+ tickets and saved 20 hours each week.</li><li>Added Checkov and Prisma Cloud checks to CI/CD, blocking 90+ high-severity policies before production.</li></ul></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="section-label"><span>Capabilities</span><span class="side-note">Selected tools</span></div>
+      <div class="skills-row reveal">
+        <div class="skill"><b>Backend</b><p>Python<br>FastAPI<br>Node.js<br>REST APIs</p></div>
+        <div class="skill"><b>Cloud &amp; infrastructure</b><p>AWS<br>Azure<br>Docker<br>Kubernetes<br>Terraform</p></div>
+        <div class="skill"><b>Security</b><p>Prisma Cloud<br>Checkov<br>Policy automation<br>CI/CD controls</p></div>
+        <div class="skill"><b>Data &amp; databases</b><p>PostgreSQL<br>MySQL<br>MongoDB<br>SQL</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-label"><span>Background</span><span class="side-note">Education / recognition</span></div>
+      <div class="end-grid reveal">
+        <article class="education"><div class="education-head"><img class="education-logo" src="public/usc-trojans-logo.svg" alt="USC interlocking SC logo"><h3>University of Southern California</h3></div><p>MS Computer Science · Aug 2025 — May 2027 · Los Angeles</p><p class="course-line">Coursework · Analysis of Algorithms, Database Systems, Applied NLP, Machine Learning for Data Science, Scientific Computing and Visualization, Security Systems, Applied Cryptography.</p></article>
+        <div>
+          <article class="award"><strong>Best Use of Miro x Kiro</strong><time>Jun 2026</time><span>Built Dietary Maps AI, a multi-agent restaurant search app that cross-checks dietary claims and returns evidence-backed confidence scores.</span><a class="repo-link" href="https://github.com/nknick99/diet-aware-dining" target="_blank" rel="noopener noreferrer">GitHub ↗</a></article>
+          <article class="award"><strong>Applause Award</strong><time>Apr 2025</time><span>Recognized for Python automation integrating Jira and Prisma Cloud, processing 300+ tickets and saving 20 hours each week.</span><a class="repo-link" href="https://www.linkedin.com/in/nikhilkudache/overlay/Honor/790323224/treasury/?profileId=ACoAAB9fHsoBBjRVmxRK_bIsC6o4kFwoKjcnbOU" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact reveal" id="contact"><div><h2>Hiring for backend,<br>cloud, or security?</h2><p>Open to Spring 2027 internships and full-time software engineering opportunities.</p></div><a class="contact-link" href="mailto:kudache@usc.edu">Email Nikhil <span>↗</span></a></section>
+
+  </main>
+  <footer class="shell"><span>Designed &amp; built with Next.js, Tailwind CSS, and a slightly overheated Raspberry Pi 5.</span><span>© 2027 Nikhil Kudache.</span></footer>
+  <script>
+    const root = document.documentElement;
+    const toggle = document.getElementById("theme-toggle");
+    const themeKey = "editorial-portfolio-preview-theme";
+    root.dataset.theme = localStorage.getItem(themeKey) === "dark" ? "dark" : "light";
+    function syncThemeButton() {
+      const dark = root.dataset.theme === "dark";
+      toggle.textContent = dark ? "☀" : "◐";
+      toggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+      toggle.title = dark ? "Switch to light mode" : "Switch to dark mode";
+    }
+    toggle.addEventListener("click", () => {
+      root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+      localStorage.setItem(themeKey, root.dataset.theme);
+      syncThemeButton();
+    });
+    syncThemeButton();
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      root.classList.add("motion-ready");
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14, rootMargin: "0px 0px -24px 0px" });
+      document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
+    }
+  </script>
+</body>
+</html>

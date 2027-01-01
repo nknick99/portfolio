@@ -1,0 +1,10 @@
+.git
+.next
+node_modules
+.DS_Store
+.vscode
+.env
+.env.*
+*.tsbuildinfo
+npm-debug.log*
+redesign-*.html

@@ -1,153 +1,92 @@
-"use client"
+import { Github, Linkedin, Mail } from "lucide-react"
 
-import { Github, Linkedin, Mail, FileText, ArrowDown, MapPin } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { useEffect, useState } from "react"
-
-const codeSnippet = `nikhil = {
-    "role": "Software Engineer",
-    "education": "MSCS @ USC",
-    "experience": "2.5 yrs @ Deloitte",
-    "strengths": ["Systems", "Backend", "Cloud"],
-    "seeking": "Summer 2026 Internships"
-}`
+const socialLinks = [
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/nikhilkudache/",
+    icon: Linkedin,
+    external: true,
+  },
+  {
+    label: "GitHub",
+    href: "https://github.com/nknick99",
+    icon: Github,
+    external: true,
+  },
+  {
+    label: "Email",
+    href: "mailto:kudache@usc.edu",
+    icon: Mail,
+    external: false,
+  },
+]
 
 export function HeroSection() {
-  const [displayedCode, setDisplayedCode] = useState("")
-  const [showCursor, setShowCursor] = useState(true)
-
-  useEffect(() => {
-    let i = 0
-    const interval = setInterval(() => {
-      if (i < codeSnippet.length) {
-        setDisplayedCode(codeSnippet.slice(0, i + 1))
-        i++
-      } else {
-        clearInterval(interval)
-      }
-    }, 25)
-    return () => clearInterval(interval)
-  }, [])
-
-  useEffect(() => {
-    const cursorInterval = setInterval(() => {
-      setShowCursor((prev) => !prev)
-    }, 530)
-    return () => clearInterval(cursorInterval)
-  }, [])
-
   return (
-    <section
-      id="about"
-      className="relative flex min-h-screen flex-col items-center justify-center px-6 pt-20"
-    >
-      {/* Animated gradient orb */}
-      <div className="pointer-events-none absolute left-1/2 top-1/3 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/20 blur-3xl" />
-      
-      {/* Subtle grid background */}
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border))_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border))_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-20" />
-
-      <div className="relative z-10 mx-auto max-w-4xl">
-        {/* Terminal-style code block */}
-        <div className="mx-auto mb-10 w-full max-w-2xl overflow-hidden rounded-lg border border-border bg-card/80 backdrop-blur-sm">
-          <div className="flex items-center gap-2 border-b border-border bg-secondary/50 px-4 py-2">
-            <div className="h-3 w-3 rounded-full bg-red-500/80" />
-            <div className="h-3 w-3 rounded-full bg-yellow-500/80" />
-            <div className="h-3 w-3 rounded-full bg-green-500/80" />
-            <span className="ml-2 font-mono text-xs text-muted-foreground">about.py</span>
-          </div>
-          <div className="overflow-hidden">
-              <pre className="whitespace-pre-wrap break-all p-4 font-mono text-xs leading-relaxed text-foreground sm:whitespace-pre sm:break-normal sm:text-sm">
-              <code className="block">
-                {displayedCode}
-                <span className={`${showCursor ? "opacity-100" : "opacity-0"} text-primary`}>|</span>
-              </code>
-            </pre>
-          </div>
+    <section id="about" className="px-0 pb-14 pt-[35px] max-[800px]:pt-6">
+      <div className="portfolio-shell">
+        <div className="flex items-center justify-between gap-4 border-t border-foreground py-[9px] font-mono text-[10px] uppercase tracking-wide text-muted-foreground sm:text-[11px]">
+          <span>Portfolio / 2027</span>
+          <span className="text-right">Software engineer · Los Angeles</span>
         </div>
 
-        <div className="text-center">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-card/80 px-4 py-1.5 text-sm text-muted-foreground backdrop-blur-sm">
-            <MapPin className="h-3.5 w-3.5 text-primary" />
-            Los Angeles, CA
-            <span className="mx-2 h-4 w-px bg-border" />
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
-            </span>
-            Open to SDE roles
-          </div>
+        <h1 data-reveal className="mt-[37px] max-w-[1180px] text-[clamp(64px,12.3vw,165px)] font-medium leading-[.78] tracking-[-.105em] max-[800px]:mt-[29px] max-[800px]:text-[clamp(58px,15vw,115px)] max-[540px]:text-[clamp(46px,15.5vw,78px)] max-[540px]:leading-[.83] max-[540px]:tracking-[-.095em]">
+          What happens
+          <span className="block pl-[12.3vw] max-[800px]:pl-[7vw] max-[540px]:pl-0">
+            after you <span className="text-primary">click?</span>
+          </span>
+        </h1>
 
-          <h1 className="text-balance text-4xl font-bold leading-tight tracking-tight text-foreground md:text-6xl lg:text-7xl">
-            Hi, I{"'"}m{" "}
-            <span className="bg-gradient-to-r from-primary to-cyan-400 bg-clip-text text-transparent">
-              Nikhil Kudache
-            </span>
-          </h1>
-
-          <p className="mx-auto mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground md:text-xl">
-            Building {" "}
-            <span className="font-medium text-foreground">backend systems</span>,{" "}
-            <span className="font-medium text-foreground">full-stack applications</span>, and{" "}
-            <span className="font-medium text-foreground">cloud infrastructure</span> that solve real problems. 
-             Currently pursuing my MSCS at USC and developing research platforms.
+        <div data-reveal className="mt-[40px] grid items-end gap-[30px] min-[801px]:grid-cols-[1fr_1.25fr_.7fr] max-[800px]:mt-[40px] max-[800px]:grid-cols-[1fr_1.4fr] max-[800px]:gap-5 max-[540px]:mt-[30px] max-[540px]:grid-cols-1 max-[540px]:gap-3">
+          <p className="m-0 max-w-[215px] font-mono text-[11px] uppercase leading-relaxed text-muted-foreground">
+            Backend systems
+            <br />
+            Cloud infrastructure
+            <br />
+            Security engineering
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Button asChild size="lg" className="group">
-              <a href="#projects">
-                View My Work
-                <ArrowDown className="ml-2 h-4 w-4 transition-transform group-hover:translate-y-0.5" />
-              </a>
-            </Button>
-            <Button variant="outline" size="lg" asChild>
-              <a href="#contact">Get in Touch</a>
-            </Button>
-          </div>
+          <p className="m-0 max-w-[520px] text-[clamp(16px,1.65vw,21px)] leading-[1.48] tracking-[-.025em] max-[540px]:text-[17px]">
+            Hey, I’m Nikhil, a software engineer who builds and secures the
+            systems behind that click. My work ranges from cloud-security
+            automation at Deloitte to research software at USC.
+          </p>
 
-          <div className="mt-10 flex items-center justify-center gap-1">
+          <div className="flex flex-wrap items-center gap-x-[15px] gap-y-3 min-[801px]:justify-end max-[800px]:col-span-2 max-[800px]:justify-start max-[540px]:col-auto">
             <a
-              href="https://github.com/nknick99"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-              className="rounded-lg p-3 text-muted-foreground transition-all hover:bg-secondary hover:text-foreground"
+              className="whitespace-nowrap font-mono text-[10px] font-semibold uppercase text-primary transition-colors hover:text-foreground"
+              href="#projects"
             >
-              <Github className="h-5 w-5" />
+              Selected work ↓
             </a>
             <a
-              href="https://www.linkedin.com/in/nikhilkudache/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              className="rounded-lg p-3 text-muted-foreground transition-all hover:bg-secondary hover:text-foreground"
-            >
-              <Linkedin className="h-5 w-5" />
-            </a>
-            <a
-              href="mailto:kudache@usc.edu"
-              aria-label="Email"
-              className="rounded-lg p-3 text-muted-foreground transition-all hover:bg-secondary hover:text-foreground"
-            >
-              <Mail className="h-5 w-5" />
-            </a>
-            <a
+              className="whitespace-nowrap font-mono text-[10px] font-semibold uppercase text-primary transition-colors hover:text-foreground"
               href="https://drive.google.com/file/d/10e3V7zqg84QjlAvLR4dxUmVzp5Ol3fhe/view?usp=drive_link"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Resume"
-              className="rounded-lg p-3 text-muted-foreground transition-all hover:bg-secondary hover:text-foreground"
             >
-              <FileText className="h-5 w-5" />
+              Résumé ↗
             </a>
           </div>
         </div>
-      </div>
 
-      {/* Scroll indicator - hidden on mobile to prevent overlap with social icons */}
-      <div className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 md:block">
-        <div className="flex h-8 w-5 items-start justify-center rounded-full border-2 border-muted-foreground/30 p-1">
-          <div className="h-2 w-1 animate-bounce rounded-full bg-muted-foreground/50" />
+        <div data-reveal className="mt-6 flex flex-wrap items-center gap-x-[19px] gap-y-3 border-t border-border pt-[14px]">
+          {socialLinks.map(({ label, href, icon: Icon, external }) => (
+            <a
+              key={label}
+              className="inline-flex items-center gap-2 font-mono text-[10px] text-muted-foreground transition-colors hover:text-primary"
+              href={href}
+              {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            >
+              <Icon aria-hidden="true" className="h-3.5 w-3.5" />
+              {label}
+            </a>
+          ))}
+        </div>
+
+        <div data-reveal className="mt-[33px] flex items-center gap-2 font-mono text-[10px] uppercase tracking-wide text-muted-foreground">
+          <span aria-hidden="true" className="h-2 w-2 rounded-full bg-primary" />
+          Open to Spring 2027 internships + full-time opportunities
         </div>
       </div>
     </section>

@@ -1,189 +1,255 @@
-"use client"
+import { ExternalLink } from "lucide-react"
 
-import { Badge } from "@/components/ui/badge"
-import { ExternalLink, Server, Shield, Brain, Database, Link2 } from "lucide-react"
-
-type LiveService = {
-  name: string
-  url: string
+type CaseStudyItem = {
+  label: string
+  body: string
 }
 
 type Project = {
-  title: string
-  icon: typeof Server
+  category: string
+  title: string[]
   problem: string
   built: string
   impact: string
   tags: string[]
-  link?: string
-  liveServices?: LiveService[]
+  links?: { label: string; href: string }[]
+  caseStudy?: CaseStudyItem[]
+  kind: "feature" | "medtech" | "deloitte" | "homelab"
 }
 
-type AdditionalProject = {
-  title: string
-  icon: typeof Server
-  description: string
-  tags: string[]
-}
-
-const mainProjects: Project[] = [
+const projects: Project[] = [
   {
-    title: "USC - J&J MedTech Portal",
-    icon: Database,
-    problem: "Surgeons needed secure medical data handling for wound classification.",
-    built: "Next.js API routes + Azure Blob Storage with SAS tokens + GitHub Actions CI/CD.",
-    impact: "Enabled surgeons to securely access and classify clinical images for J&J MedTech research.",
-    tags: ["Next.js", "Azure", "GitHub Actions"],
-  },
-  {
-    title: "Deloitte Security Automation",
-    icon: Shield,
-    problem: "Manual Jira ticket remediation was eating 20+ hours/week.",
-    built: "Python module integrating Jira + Prisma Cloud APIs for auto-remediation.",
-    impact: "300+ security alerts auto-remediated. 20 hrs/week of manual effort eliminated.",
-    tags: ["Python", "Jira API", "Prisma Cloud", "Checkov"],
-  },
-  {
-    title: "Home Lab Infrastructure",
-    icon: Server,
-    problem: "Built private cloud storage to better understand how real cloud systems work underneath.",
-    built: "Deployed MinIO and Portainer with Docker and Cloudflare Tunnels on Raspberry Pi 5.",
-    impact: "Created a self-hosted S3-compatible platform with secure remote access and hands-on infrastructure experience.",
-    tags: ["MinIO", "Portainer", "Docker", "Cloudflare", "Raspberry Pi"],
-    liveServices: [
-      { name: "MinIO", url: "https://s3.nikhilkudache.dev" },
-      { name: "Portainer", url: "https://docker.nikhilkudache.dev" },
+    category: "AI security / Personal project",
+    title: ["Agent Policy", "Gateway"],
+    problem:
+      "An agent can keep data it already read, even after its read access is revoked. A separate service credential can also let it bypass the gateway.",
+    built:
+      "I built APG in Python/FastAPI with task-scoped permissions, authenticated policy updates, credential brokering, and audit logs.",
+    impact:
+      "Task policies blocked all 5 redirects; broad authority allowed all 5. Early revocation also reduced injected-task completion from 10/15 to 6/15.",
+    tags: ["Python", "FastAPI", "AI security"],
+    links: [
+      {
+        label: "GitHub",
+        href: "https://github.com/nknick99/Agent-Policy-Gateway",
+      },
+      {
+        label: "Research paper",
+        href: "https://drive.google.com/file/d/1y_pg0AIGKzDpG3QSc3dH3prSwsFmvLyA/view?usp=drive_link",
+      },
     ],
+    caseStudy: [
+      {
+        label: "Design",
+        body: "Exact task permissions cover method, resource, and recipient. APG requires authenticated approval for expansions, mediates service credentials, and audits decisions.",
+      },
+      {
+        label: "Evaluation",
+        body: "56 scripted traces and 90 Qwen3-8B episodes. Both task policies blocked all five recipient-redirection sends; broad authority delivered all five.",
+      },
+      {
+        label: "Tradeoff",
+        body: "Early read revocation reduced injected-task completion from 10/15 to 6/15 because the model tried to reread private input.",
+      },
+      {
+        label: "Limits",
+        body: "A separate broad credential and previously read data remained risks. The study used local services, bounded tasks, and one model.",
+      },
+    ],
+    kind: "feature",
+  },
+  {
+    category: "Research / USC",
+    title: ["MedTech", "Research Portal"],
+    problem:
+      "Surgeons needed a secure way to work with clinical images for wound-classification research.",
+    built:
+      "Next.js API routes and Azure Blob Storage with time-limited SAS access; added GitHub Actions CI/CD for repeatable deployments.",
+    impact: "Gave researchers controlled image access and a repeatable deployment workflow.",
+    tags: ["Next.js", "Azure Blob", "CI/CD"],
+    kind: "medtech",
+  },
+  {
+    category: "Cloud security / Deloitte",
+    title: ["Security", "Automation"],
+    problem:
+      "Manual cloud-security triage and remediation consumed 20+ hours each week, while risky infrastructure changes needed earlier checks.",
+    built:
+      "Python automation connecting Jira and Prisma Cloud, plus Checkov and Prisma policy checks in CI/CD.",
+    impact:
+      "300+ tickets processed · 20 hrs/week saved · 90+ high-severity policies blocked before production.",
+    tags: ["Python", "Jira", "Prisma", "Checkov"],
+    kind: "deloitte",
+  },
+  {
+    category: "Infrastructure / Homelab",
+    title: ["Private cloud", "+ remote access"],
+    problem:
+      "I needed home internet egress and private lab access without recurring VPN fees or inbound router ports.",
+    built:
+      "Set up Tailscale with the Pi as an exit node, and Cloudflare Tunnels for selected services.",
+    impact: "Encrypted access without inbound VPN ports.",
+    tags: ["Docker", "MinIO", "Tailscale", "Cloudflare"],
+    links: [
+      { label: "MinIO", href: "https://s3.nikhilkudache.dev" },
+      { label: "Portainer", href: "https://docker.nikhilkudache.dev" },
+    ],
+    kind: "homelab",
   },
 ]
 
-const additionalProjects: AdditionalProject[] = [
-  {
-    title: "AI Academy - Talent Management",
-    icon: Brain,
-    description: "ML model predicting candidate attrition with 85% accuracy using PySpark and Power BI dashboards.",
-    tags: ["Python", "PySpark", "SQL", "Azure", "Power BI"],
-  },
-  {
-    title: "B-Certify: Blockchain Certificates",
-    icon: Link2,
-    description: "Decentralized DApp for tamper-proof certificate verification on Ethereum.",
-    tags: ["React", "Solidity", "Ethereum", "Docker"],
-  },
-]
+function ProjectCard({ project }: { project: Project }) {
+  const featured = project.kind === "feature"
 
-export function ProjectsSection() {
   return (
-    <section id="projects" className="relative px-6 py-20">
-      <div className="absolute left-1/2 top-0 h-px w-48 -translate-x-1/2 bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
-
-      <div className="mx-auto max-w-5xl">
-        <div className="mb-12 text-center">
-          <p className="mb-2 font-mono text-sm uppercase tracking-widest text-primary">
-            Portfolio
-          </p>
-          <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">
-            What I Built
-          </h2>
-        </div>
-
-        {/* Main Projects */}
-        <div className="grid gap-6 md:grid-cols-3">
-          {mainProjects.map((project) => (
-            <article
-              key={project.title}
-              className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5"
-            >
-              <div className="border-b border-border bg-secondary/30 p-4">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                      <project.icon className="h-5 w-5" />
-                    </div>
-                    <h3 className="font-semibold text-foreground text-sm">
-                      {project.title}
-                    </h3>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex flex-1 flex-col p-4">
-                <div className="mb-4 space-y-2.5 flex-1">
-                  <div>
-                    <p className="font-mono text-xs text-primary mb-0.5">Problem</p>
-                    <p className="text-xs text-muted-foreground leading-relaxed">{project.problem}</p>
-                  </div>
-                  <div>
-                    <p className="font-mono text-xs text-primary mb-0.5">Built</p>
-                    <p className="text-xs text-muted-foreground leading-relaxed">{project.built}</p>
-                  </div>
-                  <div>
-                    <p className="font-mono text-xs text-primary mb-0.5">Impact</p>
-                    <p className="text-xs text-muted-foreground leading-relaxed">{project.impact}</p>
-                  </div>
-                </div>
-                {/* Live Services */}
-                {project.liveServices && project.liveServices.length > 0 && (
-                  <div className="mb-3 border-t border-border pt-3">
-                    <p className="font-mono text-xs text-primary mb-2">Live Services</p>
-                    <div className="flex flex-wrap gap-2">
-                      {project.liveServices.map((service) => (
-                        <a
-                          key={service.name}
-                          href={service.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-md border border-border bg-secondary/50 px-2.5 py-1 text-xs font-medium text-muted-foreground transition-all hover:border-primary/40 hover:bg-secondary hover:text-foreground"
-                        >
-                          {service.name}
-                          <ExternalLink className="h-2.5 w-2.5" />
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                )}
-                <div className="flex flex-wrap gap-1 border-t border-border pt-3">
-                  {project.tags.map((tag) => (
-                    <Badge
-                      key={tag}
-                      variant="secondary"
-                      className="font-mono text-xs px-1.5 py-0"
-                    >
-                      {tag}
-                    </Badge>
-                  ))}
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        {/* Additional Projects */}
-        <div className="mt-8">
-          <p className="mb-4 font-mono text-xs text-muted-foreground text-center">Other Projects</p>
-          <div className="grid gap-4 md:grid-cols-2">
-            {additionalProjects.map((project) => (
-              <div
-                key={project.title}
-                className="flex items-start gap-3 rounded-lg border border-border bg-card/50 p-4 transition-all hover:border-primary/30"
+    <article
+      data-reveal="project"
+      className={`relative flex min-h-[330px] flex-col justify-between overflow-hidden border border-border p-[22px] transition-[transform,border-color,box-shadow] duration-300 motion-safe:hover:-translate-y-1 hover:border-primary hover:shadow-xl ${
+        featured
+          ? "col-span-7 min-h-[430px] border-[#202521] bg-[#202521] text-[#f4f2ed] max-[800px]:col-span-12 max-[800px]:min-h-[390px]"
+          : project.kind === "medtech"
+            ? "col-span-5 bg-card max-[800px]:col-span-6 max-[540px]:col-span-12 max-[540px]:min-h-[275px]"
+            : project.kind === "deloitte"
+              ? "col-span-6 min-h-[300px] bg-secondary/60 max-[800px]:col-span-6 max-[540px]:col-span-12 max-[540px]:min-h-[275px]"
+              : "col-span-6 min-h-[300px] bg-[#e9ded2] dark:bg-[#352920] max-[800px]:col-span-6 max-[540px]:col-span-12 max-[540px]:min-h-[275px]"
+      }`}
+    >
+      <div className="relative z-10 flex items-start justify-between gap-[15px] font-mono text-[10px] uppercase tracking-wide">
+        <span className="text-primary">{project.category}</span>
+        {project.links && (
+          <div className="flex flex-wrap justify-end gap-x-3 gap-y-1">
+            {project.links.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 underline decoration-primary underline-offset-4 transition-colors hover:text-primary"
               >
-                <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                  <project.icon className="h-4 w-4" />
-                </div>
-                <div className="min-w-0">
-                  <h4 className="font-medium text-foreground text-sm">{project.title}</h4>
-                  <p className="mt-1 text-xs text-muted-foreground leading-relaxed">{project.description}</p>
-                  <div className="mt-2 flex flex-wrap gap-1">
-                    {project.tags.slice(0, 4).map((tag) => (
-                      <Badge key={tag} variant="secondary" className="font-mono text-xs px-1.5 py-0">
-                        {tag}
-                      </Badge>
-                    ))}
-                  </div>
-                </div>
+                {link.label} <ExternalLink aria-hidden="true" className="h-3 w-3" />
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {featured && (
+        <div
+          aria-hidden="true"
+          className="apg-graphic pointer-events-none absolute right-7 top-[51px] aspect-square w-[37%] max-w-[230px] opacity-[.92] max-[800px]:w-[190px] max-[540px]:right-5 max-[540px]:top-[47px] max-[540px]:w-[150px]"
+        >
+          <div className="apg-orbit apg-orbit-one" />
+          <div className="apg-orbit apg-orbit-two" />
+          <div className="apg-orbit apg-orbit-three" />
+          <span className="apg-node apg-node-one" />
+          <span className="apg-node apg-node-two" />
+          <span className="apg-node apg-node-three" />
+          <span className="apg-node apg-node-four" />
+          <span className="apg-core">POLICY</span>
+        </div>
+      )}
+
+      {project.kind === "medtech" && (
+        <span
+          role="img"
+          aria-label="J&J MedTech"
+          className="pointer-events-none absolute right-[23px] top-[46px] font-sans text-[clamp(58px,9vw,116px)] font-medium leading-[.8] tracking-[-.11em] text-primary opacity-80"
+        >
+          J&amp;J
+        </span>
+      )}
+
+      {project.kind === "deloitte" && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-[26px] top-[95px] h-[95px] w-[26%] skew-y-[-23deg] border-y border-primary opacity-75"
+        >
+          <span className="absolute left-0 top-1/2 h-[7px] w-[7px] -translate-y-1/2 rounded-full bg-primary" />
+          <span className="absolute right-0 top-1/2 h-[7px] w-[7px] -translate-y-1/2 rounded-full bg-primary" />
+        </div>
+      )}
+
+      {project.kind === "homelab" && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute right-[23px] top-[46px] font-sans text-[clamp(58px,9vw,116px)] font-medium leading-[.8] tracking-[-.11em] text-primary opacity-[.83]"
+        >
+          π
+        </span>
+      )}
+
+      <div className={`relative z-10 max-w-[490px] ${featured ? "max-[540px]:max-w-full max-[540px]:pt-[82px]" : "max-[540px]:max-w-[85%]"}`}>
+        <h3 className="text-[clamp(27px,4vw,49px)] font-medium leading-[.98] tracking-[-.065em]">
+          {project.title.map((line) => (
+            <span className="block" key={line}>{line}</span>
+          ))}
+        </h3>
+        <p className={`mt-3 max-w-[460px] text-[13px] leading-[1.55] ${featured ? "text-stone-300" : "text-muted-foreground"}`}>
+          <strong className={featured ? "text-[#f4f2ed]" : "text-foreground"}>Problem:</strong> {project.problem}
+          <br />
+          <strong className={featured ? "text-[#f4f2ed]" : "text-foreground"}>Built:</strong> {project.built}
+        </p>
+      </div>
+
+      {project.caseStudy && (
+        <details className="group relative z-10 mt-[15px] border-t border-[#555d55] pt-3">
+          <summary className="flex w-fit cursor-pointer list-none items-center gap-2 font-mono text-[10px] uppercase text-primary [&::-webkit-details-marker]:hidden">
+            Read case study <span aria-hidden="true" className="text-sm">+</span>
+          </summary>
+          <div className="mt-3 grid gap-x-5 gap-y-3 sm:grid-cols-2">
+            {project.caseStudy.map((item) => (
+              <div key={item.label}>
+                <h4 className="mb-1 font-mono text-[10px] uppercase text-[#e6a58b]">{item.label}</h4>
+                <p className="m-0 text-xs leading-relaxed text-stone-300">{item.body}</p>
               </div>
             ))}
           </div>
+        </details>
+      )}
+
+      <div className={`relative z-10 flex items-end justify-between gap-[15px] border-t pt-[15px] max-[540px]:flex-col max-[540px]:items-start ${featured ? "border-[#555d55]" : "border-border"}`}>
+        <p className={`m-0 max-w-[260px] text-xs font-semibold leading-[1.4] ${featured ? "text-[#f4f2ed]" : "text-foreground"}`}>
+          <span className="text-primary">Impact · </span>{project.impact}
+        </p>
+        <div className="flex flex-wrap justify-end gap-[5px] max-[540px]:justify-start">
+          {project.tags.map((tag) => (
+            <span
+              key={tag}
+              className={`border px-[7px] py-[5px] font-mono text-[9px] ${featured ? "border-[#5a6259] text-[#d1d4ce]" : "border-border text-muted-foreground"}`}
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+      </div>
+    </article>
+  )
+}
+
+export function ProjectsSection() {
+  return (
+    <section id="projects" className="px-0 pb-[70px] pt-[29px] max-[540px]:pb-12">
+      <div className="portfolio-shell">
+        <div className="grid grid-cols-[1fr_auto] items-center gap-[15px] border-t border-foreground py-[11px] font-mono text-[10px] uppercase text-muted-foreground max-[540px]:text-[9px]">
+          <span>Selected work</span>
+          <span className="text-right max-[540px]:max-w-[110px]">Problem · approach · result</span>
+        </div>
+
+        <div data-reveal className="mb-[27px] mt-6 grid items-end gap-[14px] min-[801px]:grid-cols-[1.25fr_.75fr] min-[801px]:gap-10">
+          <h2 className="text-[clamp(38px,6.3vw,78px)] font-medium leading-[.9] tracking-[-.075em]">
+            Systems behind
+            <br />
+            the interface.
+          </h2>
+          <p className="m-0 max-w-[340px] text-sm leading-relaxed text-muted-foreground min-[801px]:justify-self-end">
+            From security automation to clinical research software and DNS.
+          </p>
+        </div>
+
+        <div className="projects-grid grid grid-cols-12 gap-3">
+          {projects.map((project) => (
+            <ProjectCard key={project.title.join(" ")} project={project} />
+          ))}
         </div>
       </div>
     </section>

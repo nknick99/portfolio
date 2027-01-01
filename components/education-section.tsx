@@ -1,137 +1,95 @@
-"use client"
+import Image from "next/image"
 
-import { Badge } from "@/components/ui/badge"
-import { Award, GraduationCap, MapPin, Calendar } from "lucide-react"
+const recognitions = [
+  {
+    title: "Best Use of Miro x Kiro",
+    date: "Jun 2026",
+    description:
+      "Built Dietary Maps AI, a multi-agent restaurant search app that cross-checks dietary claims and returns evidence-backed confidence scores.",
+    link: "https://github.com/nknick99/diet-aware-dining",
+    linkLabel: "GitHub",
+  },
+  {
+    title: "Applause Award",
+    date: "Apr 2025",
+    description:
+      "Recognized for Python automation integrating Jira and Prisma Cloud, processing 300+ tickets and saving 20 hours each week.",
+    link: "https://www.linkedin.com/in/nikhilkudache/overlay/Honor/790323224/treasury/?profileId=ACoAAB9fHsoBBjRVmxRK_bIsC6o4kFwoKjcnbOU",
+    linkLabel: "LinkedIn",
+  },
+]
 
 export function EducationSection() {
   return (
-    <section id="education" className="relative px-6 py-20">
-      {/* Decorative accent line */}
-      <div className="absolute left-1/2 top-0 h-px w-48 -translate-x-1/2 bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
-      
-      <div className="mx-auto max-w-6xl">
-        <div className="mb-12 text-center">
-          <p className="mb-2 font-mono text-sm uppercase tracking-widest text-primary">
-            Education
-          </p>
-          <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">
-            Background
-          </h2>
+    <section id="education" className="px-0 pb-[70px] pt-[29px] max-[540px]:pb-12">
+      <div className="portfolio-shell">
+        <div className="grid grid-cols-[1fr_auto] items-center gap-[15px] border-t border-foreground py-[11px] font-mono text-[10px] uppercase text-muted-foreground max-[540px]:text-[9px]">
+          <span>Background</span>
+          <span className="text-right max-[540px]:max-w-[110px]">Education / recognition</span>
         </div>
 
-        {/* Education */}
-        <div className="mb-12 grid gap-6 md:grid-cols-2">
-          <div className="group overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5">
-            <div className="border-b border-border bg-gradient-to-r from-primary/10 to-transparent p-5">
-              <div className="flex items-center gap-4">
-                <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                  <GraduationCap className="h-7 w-7" />
-                </div>
-                <div>
-                  <h3 className="text-lg font-semibold text-foreground">
-                    University of Southern California
-                  </h3>
-                  <p className="text-sm text-primary">
-                    Master of Science in Computer Science
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div className="p-5">
-              <div className="mb-4 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
-                <span className="flex items-center gap-1.5">
-                  <Calendar className="h-3.5 w-3.5" />
-                  Aug 2025 - May 2027
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <MapPin className="h-3.5 w-3.5" />
-                  Los Angeles, CA
-                </span>
-              </div>
+        <div className="mt-[23px] grid grid-cols-1 gap-7 min-[801px]:grid-cols-2 min-[801px]:gap-[45px]">
+          <article data-reveal>
+            <div className="flex items-center gap-[14px]">
+              <Image
+                src="/usc-trojans-logo.svg"
+                alt="USC Trojans interlocking SC logo"
+                width={34}
+                height={51}
+                className="h-[51px] w-[34px] flex-none object-contain"
+              />
               <div>
-                <p className="mb-2 font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                  Relevant Coursework
+                <h3 className="m-0 text-[22px] font-medium leading-tight tracking-[-.04em]">
+                  University of Southern California
+                </h3>
+                <p className="mt-[7px] text-xs text-muted-foreground">
+                  MS in Computer Science · Aug 2025 — May 2027 · Los Angeles
                 </p>
-                <div className="flex flex-wrap gap-1.5">
-                  {["Analysis of Algorithms", "Database Systems", "Applied NLP", "Machine Learning for Data Science"].map((course) => (
-                    <Badge key={course} variant="secondary" className="font-mono text-xs">
-                      {course}
-                    </Badge>
-                  ))}
-                </div>
               </div>
             </div>
-          </div>
 
-          <div className="group overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5">
-            <div className="border-b border-border bg-gradient-to-r from-primary/10 to-transparent p-5">
-              <div className="flex items-center gap-4">
-                <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                  <GraduationCap className="h-7 w-7" />
-                </div>
-                <div>
-                  <h3 className="text-lg font-semibold text-foreground">
-                    Walchand Institute of Technology
-                  </h3>
-                  <p className="text-sm text-primary">
-                    B.Tech in Computer Science (GPA: 3.94/4.0)
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div className="p-5">
-              <div className="mb-4 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
-                <span className="flex items-center gap-1.5">
-                  <Calendar className="h-3.5 w-3.5" />
-                  Aug 2018 - Jul 2022
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <MapPin className="h-3.5 w-3.5" />
-                  Solapur, India
-                </span>
-              </div>
-              <div>
-                <p className="mb-2 font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                  Relevant Coursework
-                </p>
-                <div className="flex flex-wrap gap-1.5">
-                  {["Data Structures", "OS", "DBMS", "OOP", "Software Engineering", "ML", "Cloud Computing", "Distributed Systems"].map((course) => (
-                    <Badge key={course} variant="secondary" className="font-mono text-xs">
-                      {course}
-                    </Badge>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+            <p className="mt-[15px] border-t border-border pt-[13px] text-[13px] leading-[1.6] text-muted-foreground">
+              <span className="font-mono text-[10px] uppercase text-primary">Coursework · </span>
+              Analysis of Algorithms, Database Systems, Applied NLP, Machine
+              Learning for Data Science, Scientific Computing and Visualization,
+              Security Systems, Applied Cryptography.
+            </p>
 
-        {/* Awards */}
-        <div>
-          <h3 className="mb-6 flex items-center justify-center gap-2 font-mono text-xs uppercase tracking-widest text-muted-foreground">
-            <Award className="h-4 w-4 text-primary" />
-            Awards {"&"} Recognition
-          </h3>
-          <div className="mx-auto max-w-2xl overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 hover:border-primary/40">
-            <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-start">
-              <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-yellow-500/10 text-yellow-500">
-                <Award className="h-6 w-6" />
-              </div>
-              <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h4 className="font-semibold text-foreground">
-                    Applause Award
-                  </h4>
-                  <Badge className="font-mono text-xs">Deloitte</Badge>
-                  <span className="font-mono text-xs text-muted-foreground sm:ml-auto">
-                    Apr 2025
-                  </span>
-                </div>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  Recognition for initiative that eliminated 20 hrs/week of manual work across the cyber infrastructure team.
+              <details className="mt-4 border-t border-border pt-3 text-xs text-muted-foreground">
+              <summary className="w-fit cursor-pointer font-mono text-[10px] uppercase text-foreground">
+                Previous degree
+              </summary>
+              <p className="mb-0 mt-2 leading-relaxed">
+                B.Tech in Computer Science · Walchand Institute of Technology ·
+                GPA 3.94/4.0 · Aug 2018 — Jul 2022
+              </p>
+            </details>
+          </article>
+
+          <div>
+            {recognitions.map((recognition) => (
+              <article
+                data-reveal
+                className="grid grid-cols-[1fr_auto] gap-x-[18px] gap-y-[5px] border-t border-border py-3"
+                key={recognition.title}
+              >
+                <h3 className="m-0 text-sm font-semibold">{recognition.title}</h3>
+                <time className="font-mono text-[10px] text-muted-foreground">
+                  {recognition.date}
+                </time>
+                <p className="col-span-2 m-0 text-xs leading-relaxed text-muted-foreground">
+                  {recognition.description}
                 </p>
-              </div>
-            </div>
+                <a
+                  className="col-span-2 w-fit font-mono text-[10px] text-primary underline decoration-primary underline-offset-[3px]"
+                  href={recognition.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {recognition.linkLabel} ↗
+                </a>
+              </article>
+            ))}
           </div>
         </div>
       </div>
