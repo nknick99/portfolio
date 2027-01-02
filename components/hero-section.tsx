@@ -29,7 +29,7 @@ export function HeroSection() {
           <span className="text-right">Software engineer · Los Angeles</span>
         </div>
 
-        <h1 data-reveal className="mt-[37px] max-w-[1180px] text-[clamp(64px,12.3vw,165px)] font-medium leading-[.78] tracking-[-.105em] max-[800px]:mt-[29px] max-[800px]:text-[clamp(58px,15vw,115px)] max-[540px]:text-[clamp(46px,15.5vw,78px)] max-[540px]:leading-[.83] max-[540px]:tracking-[-.095em]">
+        <h1 data-reveal className="mt-[37px] max-w-[1180px] text-[clamp(64px,12.3vw,165px)] font-medium leading-[.78] tracking-[-.08em] max-[800px]:mt-[29px] max-[800px]:text-[clamp(58px,15vw,115px)] max-[540px]:text-[clamp(46px,15.5vw,78px)] max-[540px]:leading-[.83] max-[540px]:tracking-[-.065em]">
           What happens
           <span className="block pl-[12.3vw] max-[800px]:pl-[7vw] max-[540px]:pl-0">
             after you <span className="text-primary">click?</span>

@@ -2,7 +2,7 @@ type Experience = {
   role: string
   period: string
   organization: string
-  companyMark?: "deloitte"
+  organizationHref?: string
   points: string[]
 }
 
@@ -11,6 +11,7 @@ const experiences: Experience[] = [
     role: "Research Software Engineer (Graduate Research Assistant)",
     period: "Oct 2025 — Present",
     organization: "USC · Human Technology Interaction Lab",
+    organizationHref: "https://sites.usc.edu/hti/",
     points: [
       "Built Next.js API routes and Azure Blob Storage access with SAS tokens for clinical research images.",
       "Configured GitHub Actions CI/CD for repeatable deployment of the research platform.",
@@ -28,8 +29,7 @@ const experiences: Experience[] = [
   {
     role: "Security Engineer · Cloud Infrastructure",
     period: "Jan 2023 — Jul 2025",
-    organization: "USI",
-    companyMark: "deloitte",
+    organization: "Deloitte · USI",
     points: [
       "Built Python automation across Jira and Prisma Cloud; processed 300+ tickets and saved 20 hours each week.",
       "Added Checkov and Prisma Cloud checks to CI/CD, blocking 90+ high-severity policies before production.",
@@ -48,18 +48,20 @@ function ExperienceItem({ experience }: { experience: Experience }) {
       </time>
 
       <div className="col-span-2 flex min-w-0 items-center gap-2">
-        {experience.companyMark === "deloitte" && (
-          <span
-            role="img"
-            aria-label="Deloitte wordmark"
-            className="inline-flex flex-none items-baseline font-sans text-[12px] font-bold tracking-[-.04em] text-foreground"
+        {experience.organizationHref ? (
+          <a
+            className="m-0 min-w-0 font-mono text-xs text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-primary hover:decoration-primary [overflow-wrap:anywhere]"
+            href={experience.organizationHref}
+            target="_blank"
+            rel="noopener noreferrer"
           >
-            Deloitte<span className="text-[20px] leading-none text-[#86bc25]">.</span>
-          </span>
+            {experience.organization} ↗
+          </a>
+        ) : (
+          <p className="m-0 min-w-0 font-mono text-xs text-muted-foreground [overflow-wrap:anywhere]">
+            {experience.organization}
+          </p>
         )}
-        <p className="m-0 min-w-0 font-mono text-xs text-muted-foreground [overflow-wrap:anywhere]">
-          {experience.organization}
-        </p>
       </div>
 
       <ul className="col-span-2 mt-[5px] grid gap-[7px] pl-[15px] text-[13px] leading-[1.55] text-muted-foreground">

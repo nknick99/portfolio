@@ -83,12 +83,12 @@ const projects: Project[] = [
   },
   {
     category: "Infrastructure / Homelab",
-    title: ["Private cloud", "+ remote access"],
+    title: ["Home lab,", "from anywhere"],
     problem:
-      "I needed home internet egress and private lab access without recurring VPN fees or inbound router ports.",
+      "I wanted one home server for storage and apps, with private VPN access when away and no open router ports.",
     built:
-      "Set up Tailscale with the Pi as an exit node, and Cloudflare Tunnels for selected services.",
-    impact: "Encrypted access without inbound VPN ports.",
+      "The Pi hosts MinIO and Docker services. Tailscale provides private access and exit-node routing; Cloudflare Tunnels expose selected apps.",
+    impact: "Private storage and self-hosted apps, reachable remotely without inbound ports.",
     tags: ["Docker", "MinIO", "Tailscale", "Cloudflare"],
     links: [
       { label: "MinIO", href: "https://s3.nikhilkudache.dev" },
